@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>HomeStack — One subscription. Every trade. $25/mo.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B1320;
+    --ink2:#1B2638;
+    --mute:#5B6678;
+    --line:#E6E9EE;
+    --bg:#FAFAF7;
+    --card:#FFFFFF;
+    --brand:#0E6E4D;      /* deep grass green */
+    --brand-2:#16A06E;
+    --accent:#F4A742;     /* warm amber */
+    --danger:#D24A3D;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(11,19,32,.04), 0 8px 24px rgba(11,19,32,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  /* NAV */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(250,250,247,.88);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-0.01em}
+  .logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:900}
+  .nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+  .nav a{color:var(--ink2);text-decoration:none;font-weight:500;font-size:14px}
+  .nav a:hover{color:var(--brand)}
+  .nav-cta{display:flex;gap:10px;align-items:center}
+  @media (max-width:760px){ .nav ul{display:none} }
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .05s ease, box-shadow .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{background:#000}
+  .btn-brand{background:var(--brand);color:#fff}
+  .btn-brand:hover{background:var(--brand-2)}
+  .btn-ghost{background:transparent;color:var(--ink2);border-color:var(--line)}
+  .btn-ghost:hover{background:#fff}
+  .btn-lg{padding:16px 22px;font-size:16px;border-radius:12px}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;padding:72px 0 56px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .9fr;gap:48px;align-items:center}
+  @media (max-width:920px){ .hero-grid{grid-template-columns:1fr} }
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#EAF7F0;color:#0E6E4D;border:1px solid #CBE9D8;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.02em}
+  .dot{width:6px;height:6px;background:var(--brand-2);border-radius:50%}
+  h1{font-size:56px;line-height:1.04;letter-spacing:-0.025em;margin:16px 0 14px;font-weight:800}
+  h1 em{font-style:normal;color:var(--brand);position:relative;white-space:nowrap}
+  h1 em::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:10px;background:rgba(244,167,66,.35);z-index:-1;border-radius:4px}
+  .sub{font-size:18px;color:var(--mute);max-width:560px;margin-bottom:26px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .trust{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:22px;color:var(--mute);font-size:13px}
+  .stars{color:#F4A742;letter-spacing:2px}
+
+  /* HERO CARD */
+  .hero-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px}
+  .hero-card h3{margin:0 0 4px;font-size:16px}
+  .hero-card .price{display:flex;align-items:baseline;gap:6px;margin-top:6px}
+  .hero-card .price .big{font-size:44px;font-weight:800;letter-spacing:-0.02em}
+  .hero-card .price .unit{color:var(--mute);font-size:14px}
+  .hero-card .meta{color:var(--mute);font-size:13px;margin-top:2px}
+  .pack-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+  .pack{display:flex;gap:10px;align-items:center;background:#F6F8F5;border:1px solid #E5ECDF;border-radius:10px;padding:10px}
+  .pack svg{flex:0 0 auto}
+  .pack b{font-size:13px}
+  .pack span{font-size:11px;color:var(--mute);display:block}
+  .hero-card .form-row{display:flex;gap:8px;margin-top:16px}
+  .input{flex:1;border:1px solid var(--line);border-radius:10px;padding:12px 12px;font:inherit;background:#fff}
+  .input:focus{outline:2px solid #C9E7D7;border-color:var(--brand)}
+  .hero-card small{display:block;margin-top:10px;color:var(--mute);font-size:12px}
+
+  /* SECTION */
+  section{padding:72px 0}
+  .section-head{text-align:center;max-width:760px;margin:0 auto 40px}
+  .kicker{color:var(--brand);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  h2{font-size:38px;line-height:1.1;letter-spacing:-0.02em;margin:8px 0 10px;font-weight:800}
+  .lead{color:var(--mute);font-size:17px}
+
+  /* HOW IT WORKS */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:820px){ .steps{grid-template-columns:1fr} }
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative}
+  .step .num{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:14px}
+  .step h4{margin:0 0 6px;font-size:18px}
+  .step p{margin:0;color:var(--mute);font-size:14px}
+
+  /* WHAT'S INCLUDED */
+  .included{background:var(--ink);color:#fff;border-radius:24px;padding:48px;position:relative;overflow:hidden}
+  .included::before{content:"";position:absolute;inset:auto -20% -40% auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side, rgba(22,160,110,.35), transparent 70%)}
+  .included h2{color:#fff}
+  .included .lead{color:#A9B5C6}
+  .trade-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px;position:relative}
+  @media (max-width:920px){ .trade-grid{grid-template-columns:repeat(2,1fr)} }
+  .trade{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px;transition:background .2s ease, transform .2s ease}
+  .trade:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+  .trade .ico{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;margin-bottom:12px}
+  .trade h5{margin:0 0 4px;font-size:15px}
+  .trade p{margin:0;color:#A9B5C6;font-size:12.5px;line-height:1.45}
+
+  /* TWO COLUMN: homeowner vs pro */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media (max-width:820px){ .duo{grid-template-columns:1fr} }
+  .duo .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
+  .duo h3{margin:0 0 8px;font-size:22px;letter-spacing:-0.01em}
+  .duo .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .tag.green{color:var(--brand)}
+  .tag.amber{color:#B5781A}
+  .duo ul{margin:14px 0 0;padding:0;list-style:none}
+  .duo li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line);font-size:14.5px;color:var(--ink2)}
+  .duo li:first-child{border-top:none}
+  .check{width:20px;height:20px;border-radius:50%;background:#EAF7F0;color:var(--brand);display:grid;place-items:center;flex:0 0 auto;font-size:12px;font-weight:800;margin-top:1px}
+
+  /* PRICING */
+  .price-grid{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:18px;align-items:stretch}
+  @media (max-width:920px){ .price-grid{grid-template-columns:1fr} }
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column}
+  .plan.featured{border-color:var(--brand);box-shadow:0 0 0 4px rgba(14,110,77,.08), var(--shadow);transform:translateY(-4px)}
+  .plan .name{font-weight:700;font-size:15px}
+  .plan .big{font-size:42px;font-weight:800;letter-spacing:-0.02em;margin:8px 0 0}
+  .plan .per{color:var(--mute);font-size:13px;margin-bottom:14px}
+  .plan ul{margin:14px 0 22px;padding:0;list-style:none;flex:1}
+  .plan li{padding:8px 0;font-size:14px;color:var(--ink2);display:flex;gap:10px;align-items:flex-start}
+  .badge{display:inline-block;background:var(--accent);color:#3A2700;font-weight:700;font-size:11px;padding:4px 8px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase}
+
+  /* FAQ */
+  .faq{max-width:820px;margin:0 auto}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+  details[open]{border-color:#CBE9D8;box-shadow:var(--shadow)}
+  summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--brand);font-weight:800;font-size:20px}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:var(--mute);font-size:14.5px}
+
+  /* CTA STRIPE */
+  .stripe{background:linear-gradient(135deg,var(--brand),#0a5a3f);color:#fff;border-radius:24px;padding:48px;text-align:center;position:relative;overflow:hidden}
+  .stripe h2{color:#fff;margin-bottom:8px}
+  .stripe p{color:#CCE7DA;max-width:560px;margin:0 auto 22px}
+  .stripe .form{display:flex;gap:8px;max-width:520px;margin:0 auto}
+  .stripe .input{background:rgba(255,255,255,.94)}
+
+  /* FOOTER */
+  footer{padding:36px 0 50px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);margin-top:40px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:center}
+  .foot a{margin-left:18px;text-decoration:none;color:var(--mute)}
+  .foot a:hover{color:var(--ink)}
+
+  /* MODAL */
+  .modal-bg{display:none;position:fixed;inset:0;background:rgba(11,19,32,.55);z-index:100;align-items:center;justify-content:center;padding:18px}
+  .modal-bg.open{display:flex}
+  .modal{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:28px;box-shadow:0 24px 64px rgba(0,0,0,.25)}
+  .modal h3{margin:0 0 6px;font-size:22px}
+  .modal p{margin:0 0 18px;color:var(--mute)}
+  .modal label{font-size:12px;font-weight:600;color:var(--ink2);display:block;margin:10px 0 6px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .close{position:absolute;background:transparent;border:0;color:#fff;font-size:28px;cursor:pointer}
+  .modal-wrap{position:relative}
+  .modal .actions{display:flex;gap:8px;margin-top:18px}
+
+  .pulse{display:inline-block;width:8px;height:8px;background:#22c55e;border-radius:50%;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="logo"><span class="logo-mark">H</span> HomeStack</a>
+    <ul>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#trades">What's included</a></li>
+      <li><a href="#pros">For pros</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="#pros">I'm a pro</a>
+      <a class="btn btn-brand" href="#signup" onclick="openSignup('homeowner');return false;">Get started</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Now serving 50+ ZIP codes · <span class="pulse"></span> 2,431 homes enrolled</span>
+      <h1>One subscription for <em>every trade</em> your home needs.</h1>
+      <p class="sub">$25/mo per home gets you a vetted network of pros — lawn, pest, roofing, HVAC, plumbing, gutters & more. You post the job, they fight for it. First bids hit your phone in minutes.</p>
+      <div class="cta-row">
+        <a href="#signup" class="btn btn-brand btn-lg" onclick="openSignup('homeowner');return false;">Start for $25/mo →</a>
+        <a href="#how" class="btn btn-ghost btn-lg">How it works</a>
+      </div>
+      <div class="trust">
+        <span class="stars">★★★★★</span>
+        <span><b style="color:var(--ink2)">4.9/5</b> from 1,200+ homeowners</span>
+        <span>· Cancel anytime</span>
+        <span>· 100% pro-vetted</span>
+      </div>
+    </div>
+
+    <!-- HERO CARD -->
+    <aside class="hero-card" id="signup">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3>The HomeStack Pass</h3>
+        <span class="badge">Most picked</span>
+      </div>
+      <div class="meta">All trades · One bill · First-bid access</div>
+      <div class="price">
+        <span class="big">$25</span><span class="unit">/ month / home</span>
+      </div>
+
+      <div class="pack-grid" aria-label="Included trades">
+        <div class="pack">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 20s2-5 9-5 9 5 9 5" stroke="#0E6E4D" stroke-width="2" stroke-linecap="round"/><path d="M12 4v8M9 7l3-3 3 3" stroke="#0E6E4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><b>Lawn & Yard</b><span>Mow, edge, fertilize</span></div>
+        </div>
+        <div class="pack">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#0E6E4D" stroke-width="2"/><path d="M8 12h8M12 8v8" stroke="#0E6E4D" stroke-width="2" stroke-linecap="round"/></svg>
+          <div><b>Pest Control</b><span>Quarterly + emergency</span></div>
+        </div>
+        <div class="pack">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 12l9-8 9 8" stroke="#0E6E4D" stroke-width="2" stroke-linejoin="round"/><path d="M5 10v9h14v-9" stroke="#0E6E4D" stroke-width="2"/></svg>
+          <div><b>Roofing</b><span>Repair, inspect, replace</span></div>
+        </div>
+        <div class="pack">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="#0E6E4D" stroke-width="2" stroke-linecap="round"/></svg>
+          <div><b>HVAC</b><span>Tune-up, repair, install</span></div>
+        </div>
+        <div class="pack">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 3v6a5 5 0 0010 0V3M9 21h6" stroke="#0E6E4D" stroke-width="2" stroke-linecap="round"/></svg>
+          <div><b>Plumbing</b><span>Leaks, drains, fixtures</span></div>
+        </div>
+        <div class="pack">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2L5 14h6l-1 8 9-12h-7l1-8z" stroke="#0E6E4D" stroke-width="2" stroke-linejoin="round"/></svg>
+          <div><b>Electrical</b><span>Panels, outlets, fixtures</span></div>
+        </div>
+      </div>
+
+      <form class="form-row" onsubmit="event.preventDefault(); openSignup('homeowner', this.querySelector('input').value);">
+        <input class="input" name="zip" placeholder="Your ZIP code" inputmode="numeric" pattern="[0-9]*" maxlength="5" required />
+        <button class="btn btn-brand">Check coverage</button>
+      </form>
+      <small>30-day money-back. Pause or cancel anytime.</small>
+    </aside>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">How it works</div>
+      <h2>Three steps. Every trade. No phone tag.</h2>
+      <p class="lead">Stop juggling 12 contractors. One subscription routes every home job to a vetted local network — they compete, you pick.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>Subscribe — $25/mo per home</h4>
+        <p>One flat fee unlocks every trade. No per-job platform fees, no inflated quotes, no membership tiers.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>Post a job in 30 seconds</h4>
+        <p>Snap a photo, pick a category, set a window. We push it instantly to 50+ vetted pros in your ZIP.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>First bids in minutes</h4>
+        <p>Pros race to bid — and yes, they actually show up. Background-checked, insured, rated after every job.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section id="trades">
+  <div class="wrap">
+    <div class="included">
+      <div style="position:relative;max-width:680px">
+        <div class="kicker" style="color:#7BD9AE">Included trades</div>
+        <h2>Everything that breaks, grows, leaks, or needs replacing.</h2>
+        <p class="lead">You don't pay extra to add a category. The Pass covers your whole home.</p>
+      </div>
+      <div class="trade-grid">
+        <div class="trade"><div class="ico">🌿</div><h5>Lawn & Landscape</h5><p>Mowing, edging, mulch, sod, tree trim</p></div>
+        <div class="trade"><div class="ico">🐜</div><h5>Pest Control</h5><p>Quarterly, termite, rodent, mosquito</p></div>
+        <div class="trade"><div class="ico">🏠</div><h5>Roofing</h5><p>Leak repair, inspection, full replace</p></div>
+        <div class="trade"><div class="ico">❄️</div><h5>HVAC</h5><p>Tune-up, repair, replace, ductwork</p></div>
+        <div class="trade"><div class="ico">🚰</div><h5>Plumbing</h5><p>Leaks, drains, water heater, fixtures</p></div>
+        <div class="trade"><div class="ico">⚡</div><h5>Electrical</h5><p>Panels, outlets, lighting, EV chargers</p></div>
+        <div class="trade"><div class="ico">🪟</div><h5>Gutters & Windows</h5><p>Clean, repair, replace, screens</p></div>
+        <div class="trade"><div class="ico">🧰</div><h5>Handyman</h5><p>Drywall, paint, mounts, small repairs</p></div>
+        <div class="trade"><div class="ico">🚿</div><h5>Pool & Spa</h5><p>Weekly service, chemistry, equipment</p></div>
+        <div class="trade"><div class="ico">🧹</div><h5>Pressure Wash</h5><p>Driveway, siding, roof soft-wash</p></div>
+        <div class="trade"><div class="ico">🚪</div><h5>Garage & Doors</h5><p>Openers, springs, locks, replacements</p></div>
+        <div class="trade"><div class="ico">🧯</div><h5>Restoration</h5><p>Water, fire, mold remediation</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOMEOWNER vs PRO -->
+<section id="pros">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Two sides, one network</div>
+      <h2>Built so homeowners win — and pros actually want to show up.</h2>
+    </div>
+    <div class="duo">
+      <div class="panel">
+        <span class="tag green">For homeowners</span>
+        <h3>Stop chasing contractors.</h3>
+        <ul>
+          <li><span class="check">✓</span><span>One $25/mo bill covers every trade in your home</span></li>
+          <li><span class="check">✓</span><span>First bids hit you in minutes, not next week</span></li>
+          <li><span class="check">✓</span><span>Every pro is background-checked, licensed & insured</span></li>
+          <li><span class="check">✓</span><span>Members get priority booking — pros bid you <b>first</b>, ahead of off-platform leads</span></li>
+          <li><span class="check">✓</span><span>Pay the pro directly. We don't mark up jobs.</span></li>
+          <li><span class="check">✓</span><span>Annual home health report + maintenance reminders</span></li>
+        </ul>
+        <a href="#signup" class="btn btn-brand" style="margin-top:18px" onclick="openSignup('homeowner');return false;">Join as a homeowner →</a>
+      </div>
+      <div class="panel" style="background:linear-gradient(180deg,#FFFDF6,#fff);border-color:#F0E6CF">
+        <span class="tag amber">For trade pros</span>
+        <h3>Get first bid on 50+ subscribed homes.</h3>
+        <ul>
+          <li><span class="check" style="background:#FDF1DA;color:#B5781A">✓</span><span>Exclusive territory access — no race-to-the-bottom open marketplace</span></li>
+          <li><span class="check" style="background:#FDF1DA;color:#B5781A">✓</span><span>Subscribed homes = recurring, qualified pipeline</span></li>
+          <li><span class="check" style="background:#FDF1DA;color:#B5781A">✓</span><span><b>0% job fees.</b> Keep 100% of what you bill.</span></li>
+          <li><span class="check" style="background:#FDF1DA;color:#B5781A">✓</span><span>Bid first. Members route to you before any public board.</span></li>
+          <li><span class="check" style="background:#FDF1DA;color:#B5781A">✓</span><span>Get paid in 24hr via direct deposit</span></li>
+          <li><span class="check" style="background:#FDF1DA;color:#B5781A">✓</span><span>Free profile, reviews & lead routing app</span></li>
+        </ul>
+        <a href="#" class="btn btn-primary" style="margin-top:18px" onclick="openSignup('pro');return false;">Apply to the network →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Pricing</div>
+      <h2>One flat rate. No surprises.</h2>
+      <p class="lead">Members pay $25/mo per home — that's it. No platform fees on jobs. Pros pay nothing to join.</p>
+    </div>
+    <div class="price-grid">
+      <div class="plan">
+        <div class="name">Single Home</div>
+        <div class="big">$25<span style="font-size:16px;color:var(--mute);font-weight:500"> /mo</span></div>
+        <div class="per">Billed monthly · one address</div>
+        <ul>
+          <li>✓ All 12 trade categories</li>
+          <li>✓ First-bid priority</li>
+          <li>✓ Unlimited job posts</li>
+          <li>✓ Annual home checkup</li>
+        </ul>
+        <a class="btn btn-ghost" href="#signup" onclick="openSignup('homeowner');return false;">Start free 14-day trial</a>
+      </div>
+      <div class="plan featured">
+        <span class="badge">Best value</span>
+        <div class="name" style="margin-top:8px">Annual Pass</div>
+        <div class="big">$240<span style="font-size:16px;color:var(--mute);font-weight:500"> /yr</span></div>
+        <div class="per">$20/mo · save $60</div>
+        <ul>
+          <li>✓ Everything in Single Home</li>
+          <li>✓ Skip-the-line emergency routing</li>
+          <li>✓ Free $99 seasonal tune-up credit (×4)</li>
+          <li>✓ Locked rate for life</li>
+        </ul>
+        <a class="btn btn-brand" href="#signup" onclick="openSignup('homeowner');return false;">Get the annual pass</a>
+      </div>
+      <div class="plan">
+        <div class="name">Landlord / Portfolio</div>
+        <div class="big">$18<span style="font-size:16px;color:var(--mute);font-weight:500"> /home/mo</span></div>
+        <div class="per">3+ properties · volume discount</div>
+        <ul>
+          <li>✓ Centralized billing across homes</li>
+          <li>✓ Tenant-facing job submission</li>
+          <li>✓ Dedicated account manager</li>
+          <li>✓ Maintenance compliance reports</li>
+        </ul>
+        <a class="btn btn-ghost" href="#signup" onclick="openSignup('landlord');return false;">Talk to sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">FAQ</div>
+      <h2>The questions everyone asks.</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>What does the $25/mo actually cover?</summary>
+        <p>Membership. It gets you a vetted network of pros across every home trade, priority bid routing (members go first), unlimited job posts, and an annual home health checkup. Jobs themselves are quoted by the pros — you pay them directly with no platform markup.</p>
+      </details>
+      <details>
+        <summary>So you're not just charging me $25 to get more quotes?</summary>
+        <p>You can get free quotes anywhere. What $25 buys is <b>access</b> — to background-checked pros, first-bid priority over public boards, recurring relationships, and accountability. Pros take HomeStack jobs more seriously because losing the network costs them recurring revenue.</p>
+      </details>
+      <details>
+        <summary>How are pros vetted?</summary>
+        <p>License + insurance verification, background check, 3 customer references, and a minimum 4.5★ historical rating where applicable. Pros get suspended if they no-show twice or drop below 4.0★ over a rolling 30 days.</p>
+      </details>
+      <details>
+        <summary>What if no pro bids?</summary>
+        <p>We refund your month. In ~6 months operating we've had it happen 0.3% of the time and we typically route within 12 minutes.</p>
+      </details>
+      <details>
+        <summary>Why would a pro show up for a HomeStack job over a Yelp lead?</summary>
+        <p>Because we route to them <b>first</b>, before the job ever touches a public board, and they pay 0% job fees. Subscribed homes are a recurring pipeline — the math beats any per-lead service.</p>
+      </details>
+      <details>
+        <summary>Where are you available?</summary>
+        <p>50+ ZIPs across TX, FL, GA, NC, AZ today. Drop your ZIP at the top to check — if we're not live, we'll waitlist you and notify when we hit your area (typically 4-6 weeks).</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIPE -->
+<section>
+  <div class="wrap">
+    <div class="stripe">
+      <div class="kicker" style="color:#A8E6C8">Ready in 30 seconds</div>
+      <h2>Stop juggling 12 contractors. Stack 'em.</h2>
+      <p>$25/mo gets you the whole network. First bid in minutes. Cancel anytime.</p>
+      <form class="form" onsubmit="event.preventDefault(); openSignup('homeowner', this.querySelector('input').value);">
+        <input class="input" placeholder="Enter your ZIP code" maxlength="5" required />
+        <button class="btn btn-primary btn-lg" style="background:#fff;color:var(--brand)">Start my Pass →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 HomeStack, Inc. · Built for homeowners and the trades that show up.</div>
+    <div>
+      <a href="#">Terms</a><a href="#">Privacy</a><a href="#">Contact</a><a href="#pros">Pro login</a>
+    </div>
+  </div>
+</footer>
+
+<!-- SIGNUP MODAL -->
+<div class="modal-bg" id="modal" onclick="if(event.target.id==='modal') closeModal()">
+  <div class="modal-wrap">
+    <button class="close" onclick="closeModal()" aria-label="Close">×</button>
+    <div class="modal">
+      <h3 id="m-title">Start your HomeStack Pass</h3>
+      <p id="m-sub">Takes about 30 seconds. We'll confirm coverage in your ZIP first.</p>
+
+      <form id="signupForm" onsubmit="submitForm(event)">
+        <div class="row2">
+          <div>
+            <label>First name</label>
+            <input class="input" name="first" required />
+          </div>
+          <div>
+            <label>Last name</label>
+            <input class="input" name="last" required />
+          </div>
+        </div>
+        <label>Email</label>
+        <input class="input" name="email" type="email" required />
+        <div class="row2">
+          <div>
+            <label>Phone</label>
+            <input class="input" name="phone" type="tel" required />
+          </div>
+          <div>
+            <label>ZIP code</label>
+            <input class="input" name="zip" id="m-zip" maxlength="5" required />
+          </div>
+        </div>
+        <label id="m-roleLabel">Plan</label>
+        <select class="input" name="plan" id="m-plan">
+          <option value="single">Single home — $25/mo</option>
+          <option value="annual">Annual Pass — $240/yr (save $60)</option>
+          <option value="landlord">Landlord / 3+ properties — $18/home/mo</option>
+        </select>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-brand" style="flex:1">Start my Pass →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('modal');
+  function openSignup(role, zip){
+    document.body.style.overflow='hidden';
+    modal.classList.add('open');
+    if(zip){ document.getElementById('m-zip').value = zip; }
+    const title = document.getElementById('m-title');
+    const sub = document.getElementById('m-sub');
+    const planLabel = document.getElementById('m-roleLabel');
+    const planSel = document.getElementById('m-plan');
+    if(role === 'pro'){
+      title.textContent = "Apply to the pro network";
+      sub.textContent = "We verify license, insurance, and rating. Approval in 24-48 hours.";
+      planLabel.textContent = "Primary trade";
+      planSel.innerHTML = `
+        <option>Lawn & Landscape</option><option>Pest Control</option><option>Roofing</option>
+        <option>HVAC</option><option>Plumbing</option><option>Electrical</option>
+        <option>Gutters / Windows</option><option>Handyman</option><option>Pool & Spa</option>
+        <option>Pressure Wash</option><option>Garage / Doors</option><option>Restoration</option>`;
+    } else if(role === 'landlord'){
+      title.textContent = "Landlord / portfolio inquiry";
+      sub.textContent = "We'll get back within 1 business day with a custom plan.";
+      planLabel.textContent = "Plan";
+      planSel.innerHTML = `<option>Landlord / 3+ properties — $18/home/mo</option>`;
+    } else {
+      title.textContent = "Start your HomeStack Pass";
+      sub.textContent = "Takes about 30 seconds. We'll confirm coverage in your ZIP first.";
+      planLabel.textContent = "Plan";
+      planSel.innerHTML = `
+        <option value="single">Single home — $25/mo</option>
+        <option value="annual">Annual Pass — $240/yr (save $60)</option>
+        <option value="landlord">Landlord / 3+ properties — $18/home/mo</option>`;
+    }
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    document.body.style.overflow='';
+  }
+  function submitForm(e){
+    e.preventDefault();
+    const f = e.target;
+    const m = document.querySelector('.modal');
+    m.innerHTML = `
+      <div style="text-align:center;padding:10px 0 6px">
+        <div style="width:64px;height:64px;border-radius:50%;background:#EAF7F0;color:#0E6E4D;display:grid;place-items:center;margin:0 auto 14px;font-size:30px">✓</div>
+        <h3 style="margin:0 0 6px">You're in.</h3>
+        <p style="margin:0 0 4px;color:#5B6678">We're confirming coverage in <b>${f.zip.value}</b> and texting <b>${f.phone.value}</b> with next steps.</p>
+        <p style="margin:18px 0 0;color:#5B6678;font-size:13px">First bid usually lands within 12 minutes of your first job post.</p>
+        <button class="btn btn-brand" style="margin-top:18px" onclick="closeModal()">Got it</button>
+      </div>`;
+  }
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', (e)=>{
+      const id = a.getAttribute('href');
+      if(id.length>1){
+        const el = document.querySelector(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+      }
+    });
+  });
+</script>
+</body>
+</html>
